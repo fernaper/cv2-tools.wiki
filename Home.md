@@ -2,7 +2,7 @@ Welcome to the cv2-tools wiki!
 ![cv2-tools](https://user-images.githubusercontent.com/18369529/56097027-839fe680-5eef-11e9-9c35-9d20f92b595e.png)
 
 With `cv2-tools` you will be capable to manage easily `cv2` in an advanced way.
-Exactly, what can it do?
+
 Let me explain you some of the main features:
 
 * Manage video/stream in a more intuitive way, improving your video file FPS rate by over 52%.
