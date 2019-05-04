@@ -72,3 +72,31 @@ The second option, without cv2-tools, need more lines, is less intuitive and hav
 
 ***
 
+## add_keystroke
+
+If you want to press a key and and then execute something (for example, press `esc` to exit, or `p` to print something). ManagerCV2 will do it for you.
+
+Method to execute when pressed a key
+Method to execute when pressed a key
+
+Arguments:
+* keystroke -- Key to check if pressed.
+* waitkey -- Ms to wait key (it works exactly as cv2.waitKey).
+* method -- Method to execute.
+* args -- Arguments to pass to the method.
+* kwargs -- Keyword arguments to pass to the method.
+Note that this method can receive and `exit` param (you can't pass a param with the same name to your own method).
+
+* _Example of how to use it:_
+```
+manager_cv2 = ManagerCV2(cv2.VideoCapture(video), is_stream=is_stream, fps_limit=fps_limit)
+    manager_cv2.add_keystroke(27, 1, print, 'Pressed esc. Exiting', exit=True)
+    manager_cv2.add_keystroke(ord(q), 1, print, 'Pressed', 'Q')
+    for frame in manager_cv2:
+        frame = cv2.flip(frame, 1)
+        cv2.imshow('Example easy manager', frame)
+    cv2.destroyAllWindows()
+    print('FPS: {}'.format(manager_cv2.get_fps()))
+```
+
+> IMPORTANT: We are working on this method, because we want to let you decide the method and parameters dynamically, so probably it will change in future versions.
