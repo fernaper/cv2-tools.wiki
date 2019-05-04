@@ -47,7 +47,6 @@ for frame in manager_cv2:
     # Do what you want with your cv2 frame
     cv2.imshow('Example easy manager', frame) # For example, reproduce the frame
 cv2.destroyAllWindows() # Finally close window opened with cv2.imshow
-print('FPS average: {}'.format(manager_cv2.get_fps()))
 ```
 
 This `for` will manage all for you and with better performance. Only with this, you can improve your video file FPS rate by over 52%!
@@ -89,14 +88,52 @@ Note that this method can receive and `exit` param (you can't pass a param with 
 
 * _Example of how to use it:_
 ```
-manager_cv2 = ManagerCV2(cv2.VideoCapture(video), is_stream=is_stream, fps_limit=fps_limit)
-    manager_cv2.add_keystroke(27, 1, print, 'Pressed esc. Exiting', exit=True)
-    manager_cv2.add_keystroke(ord(q), 1, print, 'Pressed', 'Q')
-    for frame in manager_cv2:
-        frame = cv2.flip(frame, 1)
-        cv2.imshow('Example easy manager', frame)
-    cv2.destroyAllWindows()
-    print('FPS: {}'.format(manager_cv2.get_fps()))
+manager_cv2 = ManagerCV2(cv2.VideoCapture(0), is_stream=True)
+manager_cv2.add_keystroke(27, 1, print, 'Pressed esc. Exiting', exit=True)
+manager_cv2.add_keystroke(ord(q), 1, print, 'Pressed', 'Q')
+for frame in manager_cv2:
+    cv2.imshow('Example easy manager', frame)
+cv2.destroyAllWindows()
 ```
 
 > IMPORTANT: We are working on this method, because we want to let you decide the method and parameters dynamically, so probably it will change in future versions.
+
+
+***
+
+## get_last_keystroke
+
+It checks the last pressed keystroke (not neccesarily in the last frame).
+This is the basic solution we found if you don't want to call the previos method, and you prefer to do it by yourself.
+
+* _Example of how to use it:_
+```
+manager_cv2 = ManagerCV2(cv2.VideoCapture(0), is_stream=True)
+for frame in manager_cv2:
+    # For now if you press a Q one time you will get printed it
+    # on each frame until you press another key, but we will solve it on next version.
+    if manager_cv2.get_last_keystroke() == ord(q):
+        print('Pressed Q')
+    cv2.imshow('Example easy manager', frame)
+cv2.destroyAllWindows()
+```
+
+***
+
+## get_fps
+
+At anytime you can get the average FPS. You can ask it inside a loop, or when it is over.
+You will get your average FPS with a precision of 3 deciamls.
+
+* _Example of how to use it:_
+```
+manager_cv2 = ManagerCV2(cv2.VideoCapture(0), is_stream=True, fps_limit=60)
+for frame in manager_cv2:
+    cv2.imshow('Example easy manager', frame)
+cv2.destroyAllWindows()
+```
+
+Get in mind that if you limit the FPS in the constructor to a certain amount, you will never obtain this FPS, thats because it will limit the maximum speed, but sometimes your PC processes frames slower.
+
+We are thinking about what we should do, leave it as it is, or, compensate FPS drops to maintain the average.
+Let us know, your opinion interests us.
