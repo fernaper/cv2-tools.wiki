@@ -1,6 +1,9 @@
-:tada: **Welcome to the cv2-tools wiki!**
+# **Welcome to the cv2-tools wiki!**
 
-![cv2-tools](https://user-images.githubusercontent.com/18369529/56097027-839fe680-5eef-11e9-9c35-9d20f92b595e.png)
+![cv2-tools](https://user-images.githubusercontent.com/18369529/58509263-6f116800-8196-11e9-885c-a760317d6c6b.jpg)
+_Image generated using only `cv2_tools` and `face_recognition`_
+
+***
 
 With `cv2-tools` you will be capable to manage easily `cv2` in an advanced way.
 
